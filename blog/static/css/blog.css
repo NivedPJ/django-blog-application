@@ -1,0 +1,123 @@
+
+/* Categories */
+.categories {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 50px;
+}
+
+.categories a {
+    padding: 8px 15px;
+    background-color: #e8f5e9;
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+/* Blog styles */
+.techfont {
+    font-family: 'Russo One', sans-serif;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.postdate {
+    text-align: center;
+}
+
+.posttitle {
+    font-family: 'Russo One', sans-serif;
+    font-size: 3em;
+    text-align: center;
+}
+
+.postcontent {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5em;
+}
+
+.centerstage {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-comment {
+    position: absolute;
+    right: 0;
+}
+
+.bigbrand {
+    font-size: 1.5em;
+}
+
+.textareaclass {
+    border: 2px solid red;
+}
+
+
+@keyframes spinify {
+    0% {
+        transform: translate(0px, 0px);
+    }
+
+    33% {
+        transform: translate(0px, 24px);
+        border-radius: 100%;
+        width: 10px;
+        height: 10px;
+    }
+
+    66% {
+        transform: translate(0px, -16px);
+    }
+
+    88% {
+        transform: translate(0px, 4px);
+    }
+
+    100% {
+        transform: translate(0px, 0px);
+    }
+}
+
+@keyframes hue {
+    0% {
+        filter: hue-rotate(0deg);
+    }
+
+    100% {
+        filter: hue-rotate(360deg);
+    }
+}
+.post-filters {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0 30px;
+    flex-wrap: wrap;
+}
+
+.post-filters a {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 20px;
+    background-color: #f1f1f1;
+    color: #333;
+    text-decoration: none;
+}
+
+.post-filters a.active {
+    background-color: #198754;
+    color: white;
+}
+.profile-image {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 15px 0;
+
+      filter: none !important;
+    animation: none !important;
+    transition: none !important;
+}

@@ -1,0 +1,86 @@
+
+{% extends 'blog/base.html' %}
+
+{% block content %}
+
+<h1>My Posts</h1>
+
+<div class="post-filters">
+
+    <a href="?status=all"
+       class="{% if selected_status == 'all' %}active{% endif %}">
+        All Posts ({{ all_count }})
+    </a>
+
+    <a href="?status=published"
+       class="{% if selected_status == 'published' %}active{% endif %}">
+        Published ({{ published_count }})
+    </a>
+
+    <a href="?status=draft"
+       class="{% if selected_status == 'draft' %}active{% endif %}">
+        Drafts ({{ draft_count }})
+    </a>
+
+</div>
+{% for post in posts %}
+
+    <div class="post">
+
+        <h2>
+            <a href="{% url 'post_detail' pk=post.pk %}">
+                {{ post.title }}
+            </a>
+        </h2>
+
+        <p>
+            Category:
+            {{ post.category|default:"Uncategorized" }}
+        </p>
+
+        {% if post.published_date %}
+            <p>Published: {{ post.published_date|date:"D, d M Y" }}</p>
+        {% else %}
+            <p>Draft</p>
+        {% endif %}
+
+        <a href="{% url 'post_edit' pk=post.pk %}">
+            Edit
+        </a>
+
+        <a href="{% url 'post_remove' pk=post.pk %}">
+            Delete
+        </a>
+
+    </div>
+
+    <hr>
+
+{% empty %}
+
+    <p>You haven't created any posts yet.</p>
+
+{% endfor %}
+{% if is_paginated %}
+    <div class="pagination">
+
+        {% if page_obj.has_previous %}
+            <a href="?{% querystring page=page_obj.previous_page_number %}">
+                Previous
+            </a>
+        {% endif %}
+
+        <span>
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?{% querystring page=page_obj.next_page_number %}">
+                Next
+            </a>
+        {% endif %}
+
+    </div>
+{% endif %}
+
+{% endblock %}
